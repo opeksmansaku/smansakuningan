@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- NAVIGASI FLOATING LIQUID GLASS -->
+  <!-- NAVIGASI ATAS (MUNCUL SAAT DI POSISI ATAS) -->
   <header class="navbar" id="navbar">
     <div class="container nav-shell">
       <div class="nav-inner glass-surface">
@@ -41,6 +41,41 @@
       </div>
     </div>
   </header>
+
+  <!-- FLOATING LIQUID GLASS BOTTOM DOCK (MUNCUL SAAT DI-SCROLL KE BAWAH) -->
+  <nav class="bottom-dock" id="bottomDock" aria-label="Navigasi cepat bawah" aria-hidden="true">
+    <div class="bottom-dock-track" id="bottomDockTrack">
+      <span class="dock-glass-pill" id="dockGlassPill" aria-hidden="true"></span>
+      <a class="dock-item is-active" href="#beranda" data-target="beranda">
+        <span class="dock-ico" aria-hidden="true">✦</span>
+        <span>Beranda</span>
+      </a>
+      <a class="dock-item" href="#tentang" data-target="tentang">
+        <span class="dock-ico" aria-hidden="true">◈</span>
+        <span>Tentang</span>
+      </a>
+      <a class="dock-item" href="#lomba" data-target="lomba">
+        <span class="dock-ico" aria-hidden="true">★</span>
+        <span>Lomba</span>
+      </a>
+      <a class="dock-item" href="#jadwal" data-target="jadwal">
+        <span class="dock-ico" aria-hidden="true">◷</span>
+        <span>Jadwal</span>
+      </a>
+      <a class="dock-item" href="#galeri" data-target="galeri">
+        <span class="dock-ico" aria-hidden="true">❖</span>
+        <span>Galeri</span>
+      </a>
+      <a class="dock-item" href="#donasi" data-target="donasi">
+        <span class="dock-ico" aria-hidden="true">♥</span>
+        <span>Donasi</span>
+      </a>
+      <a class="dock-item" href="#faq" data-target="faq">
+        <span class="dock-ico" aria-hidden="true">?</span>
+        <span>FAQ</span>
+      </a>
+    </div>
+  </nav>
 
   <main>
     <!-- HERO -->
@@ -260,7 +295,6 @@
         <div class="sponsor-panel liquid-glass-dark glint-card reveal">
           <p class="sponsor-label">Scan QRIS untuk Berdonasi</p>
 
-          <!-- Bingkai Gambar QR -->
           <div class="qr-glass-frame">
             <div class="qr-white-box">
               <img src="img/qr-donasi.png" alt="QR Code Donasi GEBYAR SMANSA 2026">
@@ -272,7 +306,6 @@
             <small>Mendukung pembayaran via GoPay, OVO, DANA, ShopeePay, LinkAja &amp; M-Banking</small>
           </div>
 
-          <!-- Tombol Aksi (Unduh QR & Konfirmasi) -->
           <div class="donation-actions">
             <a class="btn btn-gold" href="img/qr-donasi.png" download="QR-Donasi-SPECTRA-2026.png">Unduh Gambar QR ↓</a>
             <a class="btn btn-glass-light" href="https://wa.me/6289636162649?text=Halo%20Panitia%20S-PECTRA%202026,%20saya%20ingin%20konfirmasi%20donasi." target="_blank" rel="noopener">Konfirmasi Donasi ↗</a>
@@ -320,4 +353,83 @@
     <!-- FAQ -->
     <section class="section faq-section" id="faq">
       <div class="container faq-layout">
-        <div cla
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-soft">GOOD TO KNOW</span>
+          <h2 class="section-title">Ada yang ingin<br>kamu tanyakan?</h2>
+          <p class="section-desc">Informasi singkat seputar penyelenggaraan S-PECTRA 2026.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item liquid-glass-light">
+            <summary>Kapan GEBYAR SMANSA 2026 berlangsung?</summary>
+            <div class="faq-answer"><p>Acara direncanakan berlangsung pada 14–16 Desember 2026.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Di mana acara diselenggarakan?</summary>
+            <div class="faq-answer"><p>Di SMA Negeri 1 Kuningan, Jl. Siliwangi No. 55, Kuningan, Jawa Barat.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Bagaimana cara mengetahui ketentuan kegiatan?</summary>
+            <div class="faq-answer"><p>Informasi teknis, ketentuan, biaya, dan pendaftaran mengikuti pengumuman resmi panitia.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Bagaimana cara berdonasi atau menjadi mitra acara?</summary>
+            <div class="faq-answer"><p>Anda dapat memindai atau mengunduh kode QR pada bagian Donasi, atau menghubungi panitia melalui kontak Humas yang tercantum pada website.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="contact-band" id="kontak">
+      <div class="container">
+        <div class="contact-inner liquid-glass-dark glint-card reveal">
+          <div>
+            <span class="eyebrow glass-pill">HUBUNGI KAMI</span>
+            <h2>Mari menjadi bagian dari cerita ini.</h2>
+            <p>Hubungi panitia untuk informasi sponsorship, tenant, teknis kegiatan, dan pengumuman terbaru GEBYAR SMANSA 2026: S-PECTRA.</p>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/6289636162649" target="_blank" rel="noopener">Hubungi Humas ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo-spectra.png" alt="Logo S-PECTRA">
+        <span>GEBYAR SMANSA 2026<small>S-PECTRA · SMAN 1 KUNINGAN</small></span>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> GEBYAR SMANSA 2026: S-PECTRA. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="liquid-glass-light" aria-label="Kembali ke atas">↑</button>
+
+  <!-- MODAL DETAIL KEGIATAN LIQUID GLASS -->
+  <div class="site-modal" id="eventModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card liquid-glass-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Tutup" data-close-modal>×</button>
+      <span class="modal-kicker">S-PECTRA ACTIVITY</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <a class="modal-drive-link" id="modalDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <span aria-hidden="true">↗</span> Buka Juklak &amp; Juknis
+      </a>
+      <span class="modal-note">Detail teknis dan pendaftaran mengikuti pengumuman resmi panitia.</span>
+    </section>
+  </div>
+
+  <!-- LIGHTBOX GALERI -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+    <img src="" alt="" id="lightboxImage">
+    <button class="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
