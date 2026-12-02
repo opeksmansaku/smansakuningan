@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Tahun footer
   const year = $("#year");
@@ -23,17 +24,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
   }
 
-  // Countdown menuju hari pertama, zona waktu lokal perangkat.
+  // Efek Navbar mengambang & penanda section aktif saat scroll
+  const navbar = $("#navbar");
+  const navLinks = $$("#navLinks a");
+  const sections = navLinks
+    .map(link => $(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function handleScrollState() {
+    const scrollY = window.scrollY;
+    navbar?.classList.toggle("is-scrolled", scrollY > 30);
+
+    const backToTop = $("#backToTop");
+    backToTop?.classList.toggle("visible", scrollY > 500);
+
+    let currentId = sections[0]?.id || "";
+    const offset = scrollY + 160;
+    for (const sec of sections) {
+      if (offset >= sec.offsetTop) currentId = sec.id;
+    }
+    navLinks.forEach(link => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${currentId}`);
+    });
+  }
+  window.addEventListener("scroll", handleScrollState, { passive: true });
+  handleScrollState();
+
+  // Kilau cahaya Liquid Glass mengikuti kursor (Specular Glint)
+  if (!prefersReducedMotion) {
+    $$(".glint-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+      }, { passive: true });
+    });
+  }
+
+  // Countdown menuju hari pertama, zona waktu lokal perangkat
   const targetDate = new Date(2026, 11, 14, 0, 0, 0).getTime();
   const countdownTitle = $("#countdownTitle");
   const countdownMessage = $("#countdownMessage");
   function updateCountdown() {
     const now = Date.now();
-    let distance = targetDate - now;
+    const distance = targetDate - now;
     if (distance <= 0) {
       if (countdownTitle) countdownTitle.textContent = "S-PECTRA 2026";
       if (countdownMessage) countdownMessage.textContent = "Selamat menikmati rangkaian Gebyar Smansa!";
-      ["days", "hours", "minutes", "seconds"].forEach(id => { const el = $("#" + id); if (el) el.textContent = "00"; });
+      ["days", "hours", "minutes", "seconds"].forEach(id => {
+        const el = $("#" + id);
+        if (el) el.textContent = "00";
+      });
       return;
     }
     const values = {
@@ -50,28 +93,30 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Animasi masuk layar, tanpa library eksternal.
+  // Animasi masuk layar halus dengan staggered delay
   const revealItems = $$(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    let batchIndex = 0;
+    let batchTimer = null;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          entry.target.style.setProperty("--reveal-delay", `${Math.min(batchIndex * 65, 320)}ms`);
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
+          batchIndex++;
+          clearTimeout(batchTimer);
+          batchTimer = setTimeout(() => { batchIndex = 0; }, 180);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
     revealItems.forEach(item => observer.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add("is-visible"));
   }
 
   // Tombol kembali ke atas
-  const backToTop = $("#backToTop");
-  const updateTopButton = () => backToTop?.classList.toggle("visible", window.scrollY > 500);
-  window.addEventListener("scroll", updateTopButton, { passive: true });
-  updateTopButton();
-  backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  $("#backToTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   // Filter kegiatan
   const search = $("#eventSearch");
@@ -122,12 +167,15 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     card.addEventListener("click", open);
     card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
     });
   });
   $$("[data-close-modal]").forEach(button => button.addEventListener("click", closeModal));
 
-  // Tab jadwal 14–16 Desember. Detail hari kedua/ketiga tidak direkayasa.
+  // Tab jadwal 14–16 Desember dengan transisi halus
   const scheduleTabs = $$(".schedule-tab");
   const schedulePanel = $("#schedulePanel");
   const scheduleDays = [
@@ -136,13 +184,20 @@ document.addEventListener("DOMContentLoaded", () => {
     { overline: "RABU · HARI KETIGA", title: "Rangkaian & Penutupan", description: "Kegiatan hari terakhir dan penutupan mengikuti rundown final panitia." }
   ];
   scheduleTabs.forEach(tab => tab.addEventListener("click", () => {
+    if (tab.classList.contains("is-active")) return;
     scheduleTabs.forEach(item => {
       const active = item === tab;
       item.classList.toggle("is-active", active);
       item.setAttribute("aria-selected", String(active));
     });
     const day = scheduleDays[Number(tab.dataset.day)] || scheduleDays[0];
-    if (schedulePanel) schedulePanel.innerHTML = `<span class="schedule-overline">${day.overline}</span><h3>${day.title}</h3><p>${day.description}</p>`;
+    if (schedulePanel) {
+      schedulePanel.classList.add("is-switching");
+      window.setTimeout(() => {
+        schedulePanel.innerHTML = `<span class="schedule-overline">${day.overline}</span><h3>${day.title}</h3><p>${day.description}</p>`;
+        schedulePanel.classList.remove("is-switching");
+      }, 170);
+    }
   }));
 
   // Galeri lightbox
@@ -183,3 +238,4 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lightbox?.classList.contains("is-open") && event.key === "ArrowLeft") showImage(currentImage - 1);
   });
 });
+        
