@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Navigasi mobile
+  // Navigasi mobile (top menu)
   const navToggle = $("#navToggle");
   const nav = $(".nav-inner nav");
   if (navToggle && nav) {
@@ -24,33 +24,178 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
   }
 
-  // Efek Navbar mengambang & penanda section aktif saat scroll
+  // =========================================================
+  // TOP NAVBAR <-> CENTERED FLOATING LIQUID GLASS DOCK
+  // =========================================================
   const navbar = $("#navbar");
-  const navLinks = $$("#navLinks a");
-  const sections = navLinks
-    .map(link => $(link.getAttribute("href")))
+  const bottomDock = $("#bottomDock");
+  const dockTrack = $("#bottomDockTrack");
+  const dockPill = $("#dockGlassPill");
+  const topNavLinks = $$("#navLinks a");
+  const dockItems = $$(".dock-item");
+  const sections = dockItems
+    .map(item => $(item.getAttribute("href")))
     .filter(Boolean);
+
+  let activeSectionId = sections[0]?.id || "beranda";
+  let manualNavLockUntil = 0;
+
+  // Posisikan gelembung Liquid Glass & geser item aktif ke tengah dock
+  function positionDockPill(targetItem, { centerInView = true } = {}) {
+    if (!dockTrack || !dockPill || !targetItem) return;
+    const left = targetItem.offsetLeft;
+    const width = targetItem.offsetWidth;
+    dockPill.style.width = `${width}px`;
+    dockPill.style.transform = `translate3d(${left}px, 0, 0)`;
+
+    if (centerInView) {
+      const desiredScroll = left - (dockTrack.clientWidth - width) / 2;
+      dockTrack.scrollTo({
+        left: Math.max(0, desiredScroll),
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+    }
+  }
+
+  function setActiveMenu(id, { centerDock = true } = {}) {
+    if (!id) return;
+    activeSectionId = id;
+
+    topNavLinks.forEach(link => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+    });
+
+    let activeDockItem = null;
+    dockItems.forEach(item => {
+      const match = item.dataset.target === id;
+      item.classList.toggle("is-active", match);
+      if (match) activeDockItem = item;
+    });
+
+    if (activeDockItem) {
+      positionDockPill(activeDockItem, { centerInView: centerDock });
+    }
+  }
+
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    manualNavLockUntil = Date.now() + 750;
+    setActiveMenu(id, { centerDock: true });
+    const topOffset = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 36);
+    window.scrollTo({
+      top: topOffset,
+      behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
+  }
 
   function handleScrollState() {
     const scrollY = window.scrollY;
-    navbar?.classList.toggle("is-scrolled", scrollY > 30);
+    const showBottomDock = scrollY > 240;
+
+    // Pindahkan navigasi atas ke dock bawah saat di-scroll ke bawah
+    navbar?.classList.toggle("is-docked-bottom", showBottomDock);
+    if (showBottomDock && nav?.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      navToggle?.setAttribute("aria-expanded", "false");
+      if (navToggle) navToggle.textContent = "☰";
+    }
+
+    if (bottomDock) {
+      const wasVisible = bottomDock.classList.contains("is-visible");
+      bottomDock.classList.toggle("is-visible", showBottomDock);
+      bottomDock.setAttribute("aria-hidden", String(!showBottomDock));
+      if (showBottomDock && !wasVisible) {
+        const currentItem = dockItems.find(i => i.dataset.target === activeSectionId) || dockItems[0];
+        requestAnimationFrame(() => positionDockPill(currentItem, { centerInView: true }));
+      }
+    }
 
     const backToTop = $("#backToTop");
     backToTop?.classList.toggle("visible", scrollY > 500);
 
-    let currentId = sections[0]?.id || "";
-    const offset = scrollY + 160;
+    // Update menu aktif sesuai posisi baca halaman
+    if (Date.now() < manualNavLockUntil) return;
+    let currentId = sections[0]?.id || "beranda";
+    const checkLine = scrollY + window.innerHeight * 0.32;
     for (const sec of sections) {
-      if (offset >= sec.offsetTop) currentId = sec.id;
+      if (checkLine >= sec.offsetTop) currentId = sec.id;
     }
-    navLinks.forEach(link => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#${currentId}`);
-    });
+    if (currentId !== activeSectionId) {
+      setActiveMenu(currentId, { centerDock: true });
+    }
   }
-  window.addEventListener("scroll", handleScrollState, { passive: true });
-  handleScrollState();
 
-  // Kilau cahaya Liquid Glass mengikuti kursor (Specular Glint)
+  window.addEventListener("scroll", handleScrollState, { passive: true });
+  window.addEventListener("resize", () => {
+    const currentItem = dockItems.find(i => i.dataset.target === activeSectionId) || dockItems[0];
+    positionDockPill(currentItem, { centerInView: true });
+  });
+
+  // =========================================================
+  // GESER MENU DI DALAM CENTERED DOCK (TOUCH + MOUSE DRAG + WHEEL)
+  // =========================================================
+  if (dockTrack && dockPill) {
+    let isMouseDown = false;
+    let hasDragged = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    // Mouse drag di laptop/desktop agar bisa digeser-geser dengan klik & tarik
+    dockTrack.addEventListener("mousedown", event => {
+      if (event.button !== 0) return;
+      isMouseDown = true;
+      hasDragged = false;
+      startX = event.clientX;
+      startScrollLeft = dockTrack.scrollLeft;
+      dockTrack.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", event => {
+      if (!isMouseDown) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 5) {
+        hasDragged = true;
+        dockTrack.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isMouseDown) return;
+      isMouseDown = false;
+      dockTrack.classList.remove("is-dragging");
+      window.setTimeout(() => { hasDragged = false; }, 50);
+    });
+
+    // Klik / tap item menu di dock bawah
+    dockItems.forEach(item => {
+      item.addEventListener("click", event => {
+        event.preventDefault();
+        if (hasDragged) return;
+        const targetId = item.dataset.target;
+        if (targetId) scrollToSection(targetId);
+      });
+    });
+
+    // Izinkan scroll wheel mouse menggeser menu di tengah dock secara horizontal
+    dockTrack.addEventListener("wheel", event => {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        dockTrack.scrollLeft += event.deltaY;
+        event.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  // Inisialisasi posisi awal pill & status scroll
+  requestAnimationFrame(() => {
+    const initialItem = dockItems.find(i => i.dataset.target === activeSectionId) || dockItems[0];
+    positionDockPill(initialItem, { centerInView: true });
+    handleScrollState();
+  });
+
+  // =========================================================
+  // KILAU CAHAYA LIQUID GLASS MENGIKUTI KURSOR
+  // =========================================================
   if (!prefersReducedMotion) {
     $$(".glint-card").forEach(card => {
       card.addEventListener("pointermove", event => {
@@ -116,7 +261,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Tombol kembali ke atas
-  $("#backToTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  $("#backToTop")?.addEventListener("click", () => {
+    manualNavLockUntil = Date.now() + 750;
+    setActiveMenu("beranda", { centerDock: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   // Filter kegiatan
   const search = $("#eventSearch");
@@ -238,4 +387,3 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lightbox?.classList.contains("is-open") && event.key === "ArrowLeft") showImage(currentImage - 1);
   });
 });
-        
