@@ -25,6 +25,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
+  // SWITCHER KARTU HERO (S-PECTRA '26 <-> GUEST STAR)
+  // =========================================================
+  const heroSwitchBtns = $$(".hero-switch-btn");
+  const heroPanes = $$(".hero-pane");
+  heroSwitchBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.heroTab;
+      heroSwitchBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      heroPanes.forEach(pane => {
+        pane.hidden = pane.dataset.heroPane !== target;
+      });
+    });
+  });
+
+  // =========================================================
   // TOP NAVBAR <-> CENTERED FLOATING LIQUID GLASS DOCK
   // =========================================================
   const navbar = $("#navbar");
@@ -40,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeSectionId = sections[0]?.id || "beranda";
   let manualNavLockUntil = 0;
 
-  // Posisikan gelembung Liquid Glass & geser item aktif ke tengah dock
   function positionDockPill(targetItem, { centerInView = true } = {}) {
     if (!dockTrack || !dockPill || !targetItem) return;
     const left = targetItem.offsetLeft;
@@ -93,7 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrollY = window.scrollY;
     const showBottomDock = scrollY > 240;
 
-    // Pindahkan navigasi atas ke dock bawah saat di-scroll ke bawah
     navbar?.classList.toggle("is-docked-bottom", showBottomDock);
     if (showBottomDock && nav?.classList.contains("is-open")) {
       nav.classList.remove("is-open");
@@ -114,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const backToTop = $("#backToTop");
     backToTop?.classList.toggle("visible", scrollY > 500);
 
-    // Update menu aktif sesuai posisi baca halaman
     if (Date.now() < manualNavLockUntil) return;
     let currentId = sections[0]?.id || "beranda";
     const checkLine = scrollY + window.innerHeight * 0.32;
@@ -141,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let startX = 0;
     let startScrollLeft = 0;
 
-    // Mouse drag di laptop/desktop agar bisa digeser-geser dengan klik & tarik
     dockTrack.addEventListener("mousedown", event => {
       if (event.button !== 0) return;
       isMouseDown = true;
@@ -167,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.setTimeout(() => { hasDragged = false; }, 50);
     });
 
-    // Klik / tap item menu di dock bawah
     dockItems.forEach(item => {
       item.addEventListener("click", event => {
         event.preventDefault();
@@ -177,7 +191,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Izinkan scroll wheel mouse menggeser menu di tengah dock secara horizontal
     dockTrack.addEventListener("wheel", event => {
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
         dockTrack.scrollLeft += event.deltaY;
@@ -186,7 +199,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: false });
   }
 
-  // Inisialisasi posisi awal pill & status scroll
   requestAnimationFrame(() => {
     const initialItem = dockItems.find(i => i.dataset.target === activeSectionId) || dockItems[0];
     positionDockPill(initialItem, { centerInView: true });
