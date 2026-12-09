@@ -1,28 +1,462 @@
-<!-- GUEST STAR TEASER -->
-<section class="section guest-star-section" id="guest-star">
-  <div class="hero-ambient" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-  </div>
-  <div class="container">
-    <div class="guest-teaser-card liquid-glass-dark glint-card reveal">
-      <span class="eyebrow glass-pill">SPECIAL PERFORMANCE</span>
-      <h2 class="section-title" style="color: #fff; margin-top: 14px;">
-        Nantikan Kejutan di <span style="color: var(--yellow);">Panggung Utama.</span>
-      </h2>
-      <p class="section-desc" style="color: rgba(255,255,255,0.8); margin: 0 auto 28px;">
-        Satu panggung, energi tak terlupakan. Tebak siapa bintang tamu yang akan memeriahkan S-PECTRA 2026!
-      </p>
-      
-      <!-- Gambar Siluet Transparan -->
-      <div class="silhouette-wrap">
-        <img src="img/who-are-they.png" alt="Teaser Guest Star S-PECTRA 2026" loading="lazy">
-      </div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e1042">
+  <meta name="description" content="Website informasi GEBYAR SMANSA 2026: S-PECTRA, SMAN 1 Kuningan. One Stage, Endless Expression.">
+  <title>GEBYAR SMANSA 2026: S-PECTRA | SMAN 1 Kuningan</title>
 
-      <div class="guest-teaser-foot">
-        <span class="meta-chip"><b>✦</b> Segera Diumumkan</span>
-        <span class="meta-chip"><b>◷</b> 16 Desember 2026</span>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVIGASI ATAS (MUNCUL SAAT DI POSISI ATAS) -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-shell">
+      <div class="nav-inner glass-surface">
+        <a class="brand" href="#beranda" aria-label="Gebyar Smansaku - Beranda">
+          <img class="brand-logo" src="img/logo-spectra.png" alt="Logo resmi S-PECTRA">
+          <span>
+            <span class="brand-name">Gebyar Smansaku</span>
+            <span class="brand-sub">SMAN 1 KUNINGAN</span>
+          </span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#beranda" class="is-active">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#lomba">Lomba</a></li>
+            <li><a href="#jadwal">Jadwal</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#donasi">Donasi</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <a class="btn nav-join" href="#kontak">Informasi Acara ↗</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
       </div>
     </div>
+  </header>
+
+  <!-- FLOATING LIQUID GLASS BOTTOM DOCK (MUNCUL SAAT DI-SCROLL KE BAWAH) -->
+  <nav class="bottom-dock" id="bottomDock" aria-label="Navigasi cepat bawah" aria-hidden="true">
+    <div class="bottom-dock-track" id="bottomDockTrack">
+      <span class="dock-glass-pill" id="dockGlassPill" aria-hidden="true"></span>
+      <a class="dock-item is-active" href="#beranda" data-target="beranda">
+        <span class="dock-ico" aria-hidden="true">✦</span>
+        <span>Beranda</span>
+      </a>
+      <a class="dock-item" href="#tentang" data-target="tentang">
+        <span class="dock-ico" aria-hidden="true">◈</span>
+        <span>Tentang</span>
+      </a>
+      <a class="dock-item" href="#lomba" data-target="lomba">
+        <span class="dock-ico" aria-hidden="true">★</span>
+        <span>Lomba</span>
+      </a>
+      <a class="dock-item" href="#jadwal" data-target="jadwal">
+        <span class="dock-ico" aria-hidden="true">◷</span>
+        <span>Jadwal</span>
+      </a>
+      <a class="dock-item" href="#galeri" data-target="galeri">
+        <span class="dock-ico" aria-hidden="true">❖</span>
+        <span>Galeri</span>
+      </a>
+      <a class="dock-item" href="#donasi" data-target="donasi">
+        <span class="dock-ico" aria-hidden="true">♥</span>
+        <span>Donasi</span>
+      </a>
+      <a class="dock-item" href="#faq" data-target="faq">
+        <span class="dock-ico" aria-hidden="true">?</span>
+        <span>FAQ</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow glass-pill">SMAN 1 KUNINGAN MEMPERSEMBAHKAN</span>
+          <p class="hero-kicker">SPECTRUM OF TALENT · 2026</p>
+          <h1>GEBYAR<br><span>SMANSAKU<span class="hero-period">.</span></span></h1>
+          <p class="hero-copy">
+            Merayakan kreativitas, prestasi, dan kebersamaan dalam satu panggung.
+            Sebuah ruang bagi generasi muda untuk berkarya, berkompetisi, dan
+            menciptakan cerita yang membanggakan.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#lomba">Jelajahi Kegiatan <span>↗</span></a>
+            <a class="btn btn-glass-light" href="#tentang">Tentang Acara</a>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-chip"><b>✦</b> Kreativitas</span>
+            <span class="meta-chip"><b>✧</b> Prestasi</span>
+            <span class="meta-chip"><b>◇</b> Kebersamaan</span>
+          </div>
+        </div>
+
+        <aside class="hero-card liquid-glass-dark glint-card reveal" aria-label="Informasi singkat dan teaser guest star">
+          <!-- Switcher Tab di bagian atas kartu -->
+          <div class="hero-card-switcher" role="tablist" aria-label="Pilih tampilan kartu">
+            <button type="button" class="hero-switch-btn is-active" role="tab" aria-selected="true" data-hero-tab="event">
+              S-PECTRA '26
+            </button>
+            <button type="button" class="hero-switch-btn" role="tab" aria-selected="false" data-hero-tab="guest">
+              ✦ Guest Star
+            </button>
+          </div>
+
+          <!-- TAMPILAN 1: IDENTITAS ACARA -->
+          <div class="hero-pane is-active" data-hero-pane="event">
+            <div class="hero-card-top">
+              <img class="hero-event-logo" src="img/logo-spectra.png" alt="Logo acara S-PECTRA">
+              <span class="hero-card-badge">S-PECTRA '26</span>
+            </div>
+            <span class="hero-card-label">THE SCHOOL CELEBRATION · 2026</span>
+            <h2>ONE STAGE.<br><span>ENDLESS<br>EXPRESSION.</span></h2>
+            <p>
+              Bersama warga SMAN 1 Kuningan, kita hadirkan pengalaman yang
+              menginspirasi melalui karya, kompetisi, dan kolaborasi.
+            </p>
+          </div>
+
+          <!-- TAMPILAN 2: SILUET GUEST STAR -->
+          <div class="hero-pane hero-guest-pane" data-hero-pane="guest" hidden>
+            <span class="hero-card-label">SPECIAL PERFORMANCE · MYSTERY GUEST</span>
+            <div class="guest-silhouette-box">
+              <span class="guest-glow" aria-hidden="true"></span>
+              <img src="img/who-are-they.png" alt="Siluet Guest Star S-PECTRA 2026">
+            </div>
+            <p class="guest-caption-text">
+              Siapakah yang akan mengguncang panggung utama SMAN 1 Kuningan? Nantikan pengumuman resminya!
+            </p>
+          </div>
+
+          <div class="hero-card-divider"></div>
+          <div class="hero-card-foot">
+            <span><strong>GEBYAR SMANSAKU</strong></span>
+            <span>SMAN 1 Kuningan</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN DOCK -->
+    <section class="countdown-wrap" aria-label="Hitung mundur acara">
+      <div class="container">
+        <div class="countdown-inner liquid-glass-light glint-card reveal">
+          <div class="countdown-intro">
+            <span class="countdown-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="countdownTitle">Menuju Hari Pelaksanaan</strong>
+              <p id="countdownMessage">14–16 Desember 2026 · SMAN 1 Kuningan.</p>
+            </div>
+          </div>
+          <div class="countdown">
+            <div class="count-item"><span class="count-number" id="days">--</span><span class="count-label">Hari</span></div>
+            <div class="count-item"><span class="count-number" id="hours">--</span><span class="count-label">Jam</span></div>
+            <div class="count-item"><span class="count-number" id="minutes">--</span><span class="count-label">Menit</span></div>
+            <div class="count-item"><span class="count-number" id="seconds">--</span><span class="count-label">Detik</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section" id="tentang">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <div class="about-frame">
+            <img src="img/mengenal-smansa.webp" alt="Mengenal SMAN 1 Kuningan">
+          </div>
+          <div class="image-note liquid-glass-light">
+            <strong>S-PECTRA: One Stage, Endless Expression</strong>
+            <span>Program Kerja Unggulan</span>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow eyebrow-soft">MENGENAL GEBYAR SMANSAKU</span>
+          <h2 class="section-title">Lebih dari sebuah acara, <span class="gold-text">sebuah kebanggaan.</span></h2>
+          <p>
+            Gebyar Smansaku menjadi wadah untuk menampilkan potensi, kreativitas,
+            dan prestasi pelajar. Melalui rangkaian kegiatan yang edukatif dan
+            menghibur, acara ini diharapkan mempererat kebersamaan sekaligus
+            memberikan ruang bagi ide-ide baru.
+          </p>
+          <p>
+            Website ini menjadi pusat informasi untuk mengikuti perkembangan
+            kegiatan, mengetahui jadwal, melihat dokumentasi, serta mengenal
+            pihak-pihak yang mendukung terselenggaranya acara.
+          </p>
+          <div class="values">
+            <div class="value liquid-glass-light glint-card"><span class="value-icon">✦</span><span><strong>Kreativitas</strong><small>Berani menunjukkan ide dan karya.</small></span></div>
+            <div class="value liquid-glass-light glint-card"><span class="value-icon">◆</span><span><strong>Prestasi</strong><small>Mengembangkan potensi terbaik.</small></span></div>
+            <div class="value liquid-glass-light glint-card"><span class="value-icon">◇</span><span><strong>Kolaborasi</strong><small>Tumbuh dan berkarya bersama.</small></span></div>
+            <div class="value liquid-glass-light glint-card"><span class="value-icon">✧</span><span><strong>Apresiasi</strong><small>Menghargai setiap kontribusi.</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOMBA / KEGIATAN -->
+    <section class="section section-soft" id="lomba">
+      <div class="section-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow eyebrow-soft">RANGKAIAN KEGIATAN</span>
+          <h2 class="section-title">Temukan panggungmu.</h2>
+          <p class="section-desc">
+            Berikut contoh kategori kegiatan yang dapat disesuaikan dengan
+            konsep dan keputusan resmi panitia Gebyar Smansaku.
+          </p>
+        </div>
+        <div class="event-tools reveal">
+          <label class="event-search liquid-glass-light">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="eventSearch" placeholder="Cari kegiatan..." aria-label="Cari kegiatan">
+          </label>
+          <span class="event-count liquid-glass-light" id="eventCount">09 KEGIATAN</span>
+        </div>
+        <div class="event-grid">
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak="https://drive.google.com/drive/folders/1_RW8gh1CjGu4HqLRbaDuOa0Ng10FhPSV?usp=drive_link"><div class="event-card-top"><span class="event-icon">💃</span><span class="event-number">01</span></div><div class="event-card-body"><h3>Fashion Show</h3><p>Panggung untuk menampilkan gaya, konsep, dan kepercayaan diri melalui peragaan busana.</p><span class="event-tag">Fashion &amp; Kreativitas</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak="https://drive.google.com/drive/folders/1N_1ucVo550cUPcVzJPyfNU2YPYuXeTwy?usp=drive_link"><div class="event-card-top"><span class="event-icon">⚽</span><span class="event-number">02</span></div><div class="event-card-body"><h3>Futsal</h3><p>Kompetisi olahraga yang mengutamakan kerja sama tim, strategi, dan sportivitas.</p><span class="event-tag">Olahraga</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak="https://drive.google.com/drive/folders/1Y1j-i0dB09_7D7u8six4wgv43cj0BbAZ?usp=drive_link"><div class="event-card-top"><span class="event-icon">🧠</span><span class="event-number">03</span></div><div class="event-card-body"><h3>Battle of Minds</h3><p>Ajang adu wawasan, penalaran, dan ketangkasan berpikir bersama tim.</p><span class="event-tag">Pengetahuan</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak="https://drive.google.com/drive/folders/1ko7NJxl741MyTdKStAYELDSfJdS5eZcA?usp=drive_link"><div class="event-card-top"><span class="event-icon">🎮</span><span class="event-number">04</span></div><div class="event-card-body"><h3>Esport</h3><p>Kompetisi esports yang menguji strategi, koordinasi, dan kekompakan pemain.</p><span class="event-tag">Esports</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak="https://drive.google.com/drive/folders/1NtpyLsYl48F9f6TbTdQwJwUjOljZVbyZ?usp=drive_link"><div class="event-card-top"><span class="event-icon">📸</span><span class="event-number">05</span></div><div class="event-card-body"><h3>Show Your Creativity</h3><p>Wadah untuk menuangkan ide orisinal dan menunjukkan karya kreatif.</p><span class="event-tag">Karya Kreatif</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak=""><div class="event-card-top"><span class="event-icon">♫</span><span class="event-number">06</span></div><div class="event-card-body"><h3>Karaoke Room</h3><p>Ruang hiburan untuk menikmati musik dan mengekspresikan diri lewat suara.</p><span class="event-tag">Musik</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak=""><div class="event-card-top"><span class="event-icon">👻</span><span class="event-number">07</span></div><div class="event-card-body"><h3>Scary House</h3><p>Pengalaman rumah horor yang dirancang sebagai wahana seru selama acara.</p><span class="event-tag">Wahana</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak=""><div class="event-card-top"><span class="event-icon">📖</span><span class="event-number">08</span></div><div class="event-card-body"><h3>English Festival</h3><p>Kegiatan untuk merayakan bahasa Inggris melalui partisipasi dan aktivitas interaktif.</p><span class="event-tag">Bahasa</span></div></article>
+          <article class="event-card liquid-glass-light glint-card reveal" data-juklak=""><div class="event-card-top"><span class="event-icon">▶</span><span class="event-number">09</span></div><div class="event-card-body"><h3>Bioskop Mini</h3><p>Area menonton film dalam suasana bioskop mini di lingkungan sekolah.</p><span class="event-tag">Hiburan</span></div></article>
+        </div>
+        <p class="placeholder-note">Pilih kartu kegiatan untuk melihat ringkasan. Informasi teknis, ketentuan, biaya, dan pendaftaran mengikuti pengumuman resmi panitia.</p>
+      </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section class="section" id="jadwal">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-soft">AGENDA ACARA</span>
+          <h2 class="section-title">Susunan kegiatan.</h2>
+          <p class="section-desc">GEBYAR SMANSA 2026: S-PECTRA berlangsung selama tiga hari, Senin–Rabu, 14–16 Desember 2026. Rincian jam mengikuti rundown final panitia.</p>
+        </div>
+        <div class="schedule-layout">
+          <aside class="schedule-note liquid-glass-dark glint-card reveal">
+            <div class="note-mark">◷</div>
+            <h3>Catat tanggalnya.</h3>
+            <p>Jangan lewatkan informasi terbaru mengenai waktu pelaksanaan, lokasi, perubahan agenda, dan ketentuan setiap kegiatan.</p>
+            <small>14–16 DESEMBER 2026 · SMAN 1 KUNINGAN</small>
+          </aside>
+          <div class="schedule-board liquid-glass-light glint-card reveal">
+            <div class="schedule-tabs" role="tablist" aria-label="Pilih hari acara">
+              <button class="schedule-tab is-active" role="tab" aria-selected="true" data-day="0">14 <small>DES</small></button>
+              <button class="schedule-tab" role="tab" aria-selected="false" data-day="1">15 <small>DES</small></button>
+              <button class="schedule-tab" role="tab" aria-selected="false" data-day="2">16 <small>DES</small></button>
+            </div>
+            <div class="schedule-day-panel" id="schedulePanel" role="tabpanel">
+              <span class="schedule-overline">SENIN · HARI PERTAMA</span>
+              <h3>Pembukaan &amp; Kompetisi</h3>
+              <p>Pembukaan, Fashion Show, Futsal, Battle of Minds, dan Esport sesuai rundown panitia.</p>
+            </div>
+            <p class="schedule-footnote">Rincian jam dan urutan kegiatan akan diperbarui setelah rundown final ditetapkan.</p>
+          </div>
+        </div>
+        <p class="placeholder-note">Rincian jam hari kedua dan ketiga perlu dikonfirmasi melalui rundown final panitia.</p>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="section section-soft" id="galeri">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-soft">GALERI DOKUMENTASI</span>
+          <h2 class="section-title">Momen yang bermakna.</h2>
+          <p class="section-desc">Dokumentasikan semangat, karya, dan kebersamaan. Ganti foto contoh dengan dokumentasi resmi sekolah atau acara.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <img src="img/panggung_utama.webp" alt="Suasana festival dan panggung" loading="lazy">
+            <figcaption class="gallery-caption glass-caption">Panggung Utama<small>Perayaan kreativitas</small></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/kebersamaan.webp" alt="Penonton menikmati pertunjukan" loading="lazy">
+            <figcaption class="gallery-caption glass-caption">Kebersamaan<small>Energi dalam satu acara</small></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/penampilan.webp" alt="Pencahayaan panggung pertunjukan" loading="lazy">
+            <figcaption class="gallery-caption glass-caption">Pertunjukan<small>Ekspresi dan bakat</small></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/suasana.webp" alt="Keramaian festival" loading="lazy">
+            <figcaption class="gallery-caption glass-caption">Suasana Acara<small>Kenangan bersama</small></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/prestasi.webp" alt="Pentas musik di atas panggung" loading="lazy">
+            <figcaption class="gallery-caption glass-caption">Karya &amp; Prestasi<small>Momen untuk dikenang</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONASI -->
+    <section class="section donation-section" id="donasi">
+      <div class="donation-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow eyebrow-soft">DUKUNG ACARA KAMI</span>
+          <h2 class="section-title">Donasi <span class="gold-text">S-PECTRA.</span></h2>
+          <p class="section-desc">Setiap kontribusi Anda sangat berarti untuk menyukseskan rangkaian kegiatan GEBYAR SMANSA 2026: S-PECTRA.</p>
+        </div>
+
+        <div class="sponsor-panel liquid-glass-dark glint-card reveal">
+          <p class="sponsor-label">Scan QRIS untuk Berdonasi</p>
+
+          <div class="qr-glass-frame">
+            <div class="qr-white-box">
+              <img src="img/qr-donasi.jpg" alt="QR Code Donasi GEBYAR SMANSA 2026">
+            </div>
+          </div>
+
+          <div class="donation-recipient">
+            <strong>a.n. Astrafera</strong>
+            <small>Mendukung pembayaran via GoPay</small>
+          </div>
+
+          <div class="donation-actions">
+            <a class="btn btn-gold" href="img/qr-donasi.png" download="QR-Donasi-SPECTRA-2026.png">Unduh Gambar QR ↓</a>
+            <a class="btn btn-glass-light" href="https://wa.me/6289603773098?text=Halo%20Panitia%20S-PECTRA%202026,%20saya%20ingin%20konfirmasi%20donasi." target="_blank" rel="noopener">Konfirmasi Donasi ↗</a>
+          </div>
+
+          <p class="placeholder-note">Pastikan nama penerima yang muncul di layar aplikasi pembayaran sesuai sebelum menyelesaikan transaksi.</p>
+          <div class="sponsor-cta">Ingin bekerja sama sebagai sponsor atau tenant? Hubungi panitia melalui <a href="#kontak">kontak resmi</a>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGO ORGANISASI PENYELENGGARA -->
+    <section class="organizer-section" aria-labelledby="organizerTitle">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow eyebrow-soft">DI BALIK S-PECTRA</span>
+          <h2 class="section-title" id="organizerTitle">Organisasi <span class="gold-text">Penyelenggara</span></h2>
+          <p class="section-desc">S-PECTRA 2026 didukung oleh keluarga besar OSIS dan MPK SMAN 1 Kuningan.</p>
+        </div>
+        <div class="organizer-grid">
+          <article class="organizer-card liquid-glass-light glint-card reveal">
+            <div class="organizer-logo-wrap">
+              <img src="img/logo-osis-astrafera.png" alt="Logo angkatan OSIS ASTRAFERA" loading="lazy">
+            </div>
+            <div>
+              <span class="organizer-kicker">Basis OSIS 2026/2027</span>
+              <h3>ASTRAFERA</h3>
+              <p>Organisasi Siswa Intra Sekolah SMAN 1 Kuningan</p>
+            </div>
+          </article>
+          <article class="organizer-card liquid-glass-light glint-card reveal">
+            <div class="organizer-logo-wrap">
+              <img src="img/logo-mpk-astronyx.jpeg" alt="Logo angkatan MPK ASTRONYX" loading="lazy">
+            </div>
+            <div>
+              <span class="organizer-kicker">Basis MPK 2026/2027</span>
+              <h3>ASTRONYX</h3>
+              <p>Majelis Perwakilan Kelas SMAN 1 Kuningan</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-soft">GOOD TO KNOW</span>
+          <h2 class="section-title">Ada yang ingin<br>kamu tanyakan?</h2>
+          <p class="section-desc">Informasi singkat seputar penyelenggaraan S-PECTRA 2026.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item liquid-glass-light">
+            <summary>Kapan GEBYAR SMANSA 2026 berlangsung?</summary>
+            <div class="faq-answer"><p>Acara direncanakan berlangsung pada 14–16 Desember 2026.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Di mana acara diselenggarakan?</summary>
+            <div class="faq-answer"><p>Di SMA Negeri 1 Kuningan, Jl. Siliwangi No. 55, Kuningan, Jawa Barat.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Bagaimana cara mengetahui ketentuan kegiatan?</summary>
+            <div class="faq-answer"><p>Informasi teknis, ketentuan, biaya, dan pendaftaran mengikuti pengumuman resmi panitia.</p></div>
+          </details>
+          <details class="faq-item liquid-glass-light">
+            <summary>Bagaimana cara berdonasi atau menjadi mitra acara?</summary>
+            <div class="faq-answer"><p>Anda dapat memindai atau mengunduh kode QR pada bagian Donasi, atau menghubungi panitia melalui kontak Humas yang tercantum pada website.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="contact-band" id="kontak">
+      <div class="container">
+        <div class="contact-inner liquid-glass-dark glint-card reveal">
+          <div>
+            <span class="eyebrow glass-pill">HUBUNGI KAMI</span>
+            <h2>Mari menjadi bagian dari cerita ini.</h2>
+            <p>Hubungi panitia untuk informasi sponsorship, tenant, teknis kegiatan, dan pengumuman terbaru GEBYAR SMANSA 2026: S-PECTRA.</p>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/6289636162649" target="_blank" rel="noopener">Hubungi Humas ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo-spectra.png" alt="Logo S-PECTRA">
+        <span>GEBYAR SMANSA 2026<small>S-PECTRA · SMAN 1 KUNINGAN</small></span>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> GEBYAR SMANSA 2026: S-PECTRA. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="liquid-glass-light" aria-label="Kembali ke atas">↑</button>
+
+  <!-- MODAL DETAIL KEGIATAN LIQUID GLASS -->
+  <div class="site-modal" id="eventModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card liquid-glass-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Tutup" data-close-modal>×</button>
+      <span class="modal-kicker">S-PECTRA ACTIVITY</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <a class="modal-drive-link" id="modalDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <span aria-hidden="true">↗</span> Buka Juklak &amp; Juknis
+      </a>
+      <span class="modal-note">Detail teknis dan pendaftaran mengikuti pengumuman resmi panitia.</span>
+    </section>
   </div>
-</section>
+
+  <!-- LIGHTBOX GALERI -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+    <img src="" alt="" id="lightboxImage">
+    <button class="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
