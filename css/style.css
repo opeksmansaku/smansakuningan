@@ -768,6 +768,40 @@ button {
   margin: 0;
 }
 
+/* Efek kilau (shimmer) & aksen emas tipis pada tab Guest Star saat belum aktif */
+.hero-switch-btn[data-hero-tab="guest"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-switch-btn[data-hero-tab="guest"]:not(.is-active) {
+  color: #ffe26a;
+  background: rgba(255, 216, 77, 0.12);
+}
+
+.hero-switch-btn[data-hero-tab="guest"]:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: guestTabShimmer 3.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes guestTabShimmer {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
+}
+
 .hero-card-divider {
   height: 1px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.06));
