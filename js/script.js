@@ -29,17 +29,34 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
   const heroSwitchBtns = $$(".hero-switch-btn");
   const heroPanes = $$(".hero-pane");
+
+  function switchHeroTab(target) {
+    heroSwitchBtns.forEach(b => {
+      const active = b.dataset.heroTab === target;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    heroPanes.forEach(pane => {
+      pane.hidden = pane.dataset.heroPane !== target;
+    });
+  }
+
+  // Otomatis berpindah 1x ke tab Guest Star setelah 4,5 detik
+  let autoSwitchTimer = null;
+  if (!prefersReducedMotion && heroSwitchBtns.length) {
+    autoSwitchTimer = window.setTimeout(() => {
+      switchHeroTab("guest");
+    }, 4500);
+  }
+
   heroSwitchBtns.forEach(btn => {
     btn.addEventListener("click", () => {
+      if (autoSwitchTimer) {
+        clearTimeout(autoSwitchTimer);
+        autoSwitchTimer = null;
+      }
       const target = btn.dataset.heroTab;
-      heroSwitchBtns.forEach(b => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      heroPanes.forEach(pane => {
-        pane.hidden = pane.dataset.heroPane !== target;
-      });
+      if (target) switchHeroTab(target);
     });
   });
 
