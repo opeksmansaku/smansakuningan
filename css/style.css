@@ -655,6 +655,40 @@ button {
   box-shadow: 0 4px 14px rgba(255, 216, 77, 0.4);
 }
 
+/* Efek kilau (shimmer) pada tab Guest Star saat belum aktif */
+.hero-switch-btn[data-hero-tab="guest"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-switch-btn[data-hero-tab="guest"]:not(.is-active) {
+  color: #ffe26a;
+  background: rgba(255, 216, 77, 0.12);
+}
+
+.hero-switch-btn[data-hero-tab="guest"]:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: guestTabShimmer 3.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes guestTabShimmer {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
+}
+
 .hero-pane {
   position: relative;
   z-index: 2;
@@ -731,75 +765,86 @@ button {
   max-width: 340px;
 }
 
-.guest-silhouette-box {
+/* Guest Star Reveal Mode */
+.guest-reveal-box {
   position: relative;
   display: grid;
-  place-items: center;
-  margin: 14px 0 12px;
-  padding: 12px;
+  place-items: end center;
+  height: 205px;
+  margin: 12px 0 14px;
+  padding: 12px 12px 0;
   border-radius: 20px;
-  background: radial-gradient(circle at 50% 45%, rgba(157, 78, 221, 0.35), rgba(18, 7, 43, 0.65));
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    160deg,
+    rgba(107, 54, 216, 0.48) 0%,
+    rgba(251, 111, 146, 0.24) 55%,
+    rgba(18, 7, 43, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
   overflow: hidden;
 }
 
-.guest-glow {
+.guest-spotlight {
   position: absolute;
-  width: 190px;
-  height: 190px;
+  top: -20px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 216, 77, 0.55) 0%, rgba(56, 189, 248, 0.25) 55%, transparent 75%);
-  filter: blur(22px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 216, 77, 0.45) 0%,
+    rgba(56, 189, 248, 0.22) 50%,
+    transparent 75%
+  );
+  filter: blur(20px);
   pointer-events: none;
 }
 
-.guest-silhouette-box img {
+.guest-reveal-box img {
   position: relative;
   z-index: 1;
-  max-height: 230px;
+  max-height: 192px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 10px 20px rgba(10, 4, 28, 0.55));
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.hero-card:hover .guest-reveal-box img {
+  transform: scale(1.04) translateY(-2px);
+}
+
+.guest-name {
+  font: 700 clamp(24px, 3vw, 32px)/1.05 var(--font-display);
+  letter-spacing: -0.8px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  background: linear-gradient(120deg, #ffe26a, #ff8fab, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .guest-caption-text {
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.82);
-  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 12px;
 }
 
-/* Efek kilau (shimmer) & aksen emas tipis pada tab Guest Star saat belum aktif */
-.hero-switch-btn[data-hero-tab="guest"] {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-switch-btn[data-hero-tab="guest"]:not(.is-active) {
-  color: #ffe26a;
-  background: rgba(255, 216, 77, 0.12);
-}
-
-.hero-switch-btn[data-hero-tab="guest"]:not(.is-active)::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 80%;
-  height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  animation: guestTabShimmer 3.2s infinite ease-in-out;
-  pointer-events: none;
-}
-
-@keyframes guestTabShimmer {
-  0%, 55% { left: -120%; }
-  100% { left: 160%; }
+.guest-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  background: rgba(255, 216, 77, 0.14);
+  border: 1px solid rgba(255, 216, 77, 0.35);
 }
 
 .hero-card-divider {
